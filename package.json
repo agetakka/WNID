@@ -1,0 +1,25 @@
+{
+  "name": "wnid",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @wnid/client",
+    "dev:server": "npm run dev -w @wnid/host-server",
+    "build": "npm run build -w @wnid/shared-protocol && npm run build -w @wnid/game-engine && npm run build -w @wnid/host-server && npm run build -w @wnid/client",
+    "typecheck": "tsc --build --pretty false",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^22.15.0",
+    "typescript": "~5.8.3",
+    "vitest": "^3.2.0"
+  }
+}
